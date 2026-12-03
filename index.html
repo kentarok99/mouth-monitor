@@ -1,0 +1,972 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;口唇開閉モニター＆録画アプリ（ブラウザ版）&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--panel: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #94a3b8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--danger: #dc2626;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--success: #16a34a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--primary: #2563eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1120px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1d4ed8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--panel);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.control-group {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>select, input[type="number"] {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="range"] {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 180px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>accent-color: #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #475569;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover:not(:disabled) { opacity: 0.9; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:disabled { opacity: 0.45; cursor: not-allowed; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-start { background: var(--danger); padding: 10px 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-stop { background: #64748b; padding: 10px 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-primary { background: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary { background: #334155; font-size: 0.85rem; padding: 6px 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-text {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rec-timer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.folder-info {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stage {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 360px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 70vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>object-fit: contain;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0b2419;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #15803d;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255, 255, 255, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .k { font-size: 0.78rem; color: #86efac; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .v { font-size: 1.05rem; font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;口唇開閉モニター＆録画アプリ（3D姿勢補正 / CSV同期集計）&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="codecBadge" class="badge"&gt;録画形式を確認中...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 1段目：カメラ・保存先設定 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="cameraSelect"&gt;カメラ:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="cameraSelect"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="refreshCamBtn" class="btn-secondary" type="button"&gt;再読込&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="mirrorCheck" type="checkbox" checked /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>左右反転（インカメラ表示）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="pickFolderBtn" class="btn-primary" type="button"&gt;保存先フォルダを選択&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="folderLabel" class="folder-info"&gt;保存先: ブラウザ標準のダウンロードフォルダ&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 2段目：判定閾値パラメータ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="thresholdRange"&gt;&lt;strong&gt;開口判定閾値（上唇厚みの %）:&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="thresholdRange" type="range" min="10" max="150" step="0.5" value="50" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="thresholdInput" type="number" min="10" max="300" step="1" value="50.0" style="width: 78px;" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetThresholdBtn" class="btn-secondary" type="button"&gt;50%に戻す&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 3段目：録画操作・ステータス --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="startBtn" class="btn-start" type="button" disabled&gt;● 録画スタート&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="stopBtn" class="btn-stop" type="button" disabled&gt;■ 録画ストップ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="recTimer" class="rec-timer"&gt;録画時間: 00:00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="statusText" class="status-text"&gt;顔認識モデルを読み込んでいます...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 映像キャンバス --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;video id="video" playsinline muted autoplay&gt;&lt;/video&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 集計結果カード --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="summaryCard" class="summary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;録画集計結果:&lt;/strong&gt; 録画を停止すると総開口時間・開口率・開口回数がここに自動表示され、CSV末尾にも出力されます。</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>※ カメラ映像・解析データはすべてお使いの端末のブラウザ内のみで処理されます（外部送信なし）。&lt;br /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>※ 録画コーデックはブラウザ対応に応じて H.265 (HEVC / MP4) を最優先し、非対応ブラウザでは H.264 (MP4) または WebM へ自動切替します。</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>import {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>FaceLandmarker,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>FilesetResolver</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 定数設定</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const DEFAULT_THRESHOLD = 50.0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const TARGET_FPS = 20;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CSV_INTERVAL_SEC = 5.0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const MAX_RECOMMENDED_ANGLE_DEG = 35.0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const MODEL_URL =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const WASM_URL =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// DOM要素</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const video = document.getElementById("video");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById("canvas");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ctx = canvas.getContext("2d");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cameraSelect = document.getElementById("cameraSelect");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const refreshCamBtn = document.getElementById("refreshCamBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mirrorCheck = document.getElementById("mirrorCheck");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pickFolderBtn = document.getElementById("pickFolderBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const folderLabel = document.getElementById("folderLabel");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const thresholdRange = document.getElementById("thresholdRange");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const thresholdInput = document.getElementById("thresholdInput");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const resetThresholdBtn = document.getElementById("resetThresholdBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startBtn = document.getElementById("startBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const stopBtn = document.getElementById("stopBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const recTimer = document.getElementById("recTimer");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusText = document.getElementById("statusText");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const codecBadge = document.getElementById("codecBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const summaryCard = document.getElementById("summaryCard");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 状態変数</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let faceLandmarker = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let activeStream = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let selectedDirHandle = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastVideoTime = -1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastDetectTs = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 録画・集計関連</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let isRecording = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let mediaRecorder = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let recordedChunks = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let activeCodec = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let recordStartPerf = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let recordStartDateStr = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentFileStamp = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastFramePerf = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastMouthState = "顔未検出";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let nextCsvElapsed = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let csvRows = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let openDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let closedDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let undetectedDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let openEventCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// URLパラメータ (?threshold=60) の反映</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const urlParams = new URLSearchParams(window.location.search);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const paramTh = parseFloat(urlParams.get("threshold"));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!Number.isNaN(paramTh) &amp;&amp; paramTh &gt;= 10 &amp;&amp; paramTh &lt;= 300) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>thresholdRange.value = Math.min(150, Math.max(10, paramTh));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>thresholdInput.value = paramTh.toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getCurrentThreshold() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const v = parseFloat(thresholdInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (Number.isNaN(v)) return DEFAULT_THRESHOLD;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return Math.min(300, Math.max(1, v));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 閾値UIの同期</p>
+<p class="p1"><span class="Apple-converted-space">    </span>thresholdRange.addEventListener("input", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>thresholdInput.value = parseFloat(thresholdRange.value).toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>thresholdInput.addEventListener("input", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const v = parseFloat(thresholdInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!Number.isNaN(v)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>thresholdRange.value = Math.min(150, Math.max(10, v));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetThresholdBtn.addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>thresholdRange.value = DEFAULT_THRESHOLD;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>thresholdInput.value = DEFAULT_THRESHOLD.toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 日時フォーマット関数</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function pad2(n) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(n).padStart(2, "0");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatDateTime(d) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ` +</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatFileStamp(d) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}_` +</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`${pad2(d.getHours())}${pad2(d.getMinutes())}${pad2(d.getSeconds())}`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatMmSs(sec) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const s = Math.max(0, Math.floor(sec));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 録画コーデックの自動判定（H.265最優先）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function detectBestVideoCodec() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const candidates = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/mp4;codecs=hvc1", ext: "mp4", label: "H.265 (HEVC)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/mp4;codecs=hev1", ext: "mp4", label: "H.265 (HEVC)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/mp4;codecs=avc1.42E01E", ext: "mp4", label: "H.264 (MP4)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/mp4", ext: "mp4", label: "MP4" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/webm;codecs=vp9", ext: "webm", label: "WebM (VP9)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/webm;codecs=vp8", ext: "webm", label: "WebM (VP8)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "", ext: "webm", label: "WebM" }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (typeof MediaRecorder === "undefined") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const c of candidates) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!c.mimeType || MediaRecorder.isTypeSupported(c.mimeType)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return candidates[candidates.length - 1];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// フォルダ選択（File System Access API: Chrome / Edge対応）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!("showDirectoryPicker" in window)) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.title = "このブラウザはフォルダ直接指定に非対応のため、標準ダウンロードフォルダへ保存します";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pickFolderBtn.addEventListener("click", async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isRecording) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("録画中は保存先フォルダを変更できません。");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>folderLabel.textContent = `保存先フォルダ: ${selectedDirHandle.name}（動画・CSV直接保存）`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (err.name !== "AbortError") {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert("フォルダ選択に失敗しました。標準ダウンロードフォルダを使用します。");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// カメラ一覧取得</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function populateCameras(currentDeviceId = null) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const devices = await navigator.mediaDevices.enumerateDevices();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const videoInputs = devices.filter((d) =&gt; d.kind === "videoinput");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cameraSelect.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>videoInputs.forEach((dev, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const opt = document.createElement("option");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opt.value = dev.deviceId;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opt.textContent = dev.label || `カメラ ${idx + 1}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentDeviceId &amp;&amp; dev.deviceId === currentDeviceId) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>opt.selected = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cameraSelect.appendChild(opt);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// カメラ起動</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function startCamera(deviceId = null) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (activeStream) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>activeStream.getTracks().forEach((t) =&gt; t.stop());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const constraints = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>audio: false,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>video: deviceId</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeStream = await navigator.mediaDevices.getUserMedia(constraints);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>video.srcObject = activeStream;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await new Promise((resolve) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>video.onloadedmetadata = () =&gt; resolve();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await video.play();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>canvas.width = video.videoWidth || 1280;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>canvas.height = video.videoHeight || 720;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeTrack = activeStream.getVideoTracks()[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const settings = activeTrack ? activeTrack.getSettings() : {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await populateCameras(settings.deviceId || deviceId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>cameraSelect.addEventListener("change", async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isRecording) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("録画中はカメラを切り替えられません。");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "カメラ切替中...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await startCamera(cameraSelect.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "準備完了（待機中）";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "カメラの切替に失敗しました";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>refreshCamBtn.addEventListener("click", () =&gt; populateCameras(cameraSelect.value));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 3Dベクトル計算ヘルパー</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function lmTo3D(lm, w, h) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return [lm.x * w, lm.y * h, lm.z * w];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function sub3(a, b) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function dot3(a, b) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function norm3(a) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return Math.hypot(a[0], a[1], a[2]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 3D姿勢補正付き口唇開閉解析</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function analyzeMouth(landmarks, w, h, thresholdPercent) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!landmarks || landmarks.length &lt; 455) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { state: "顔未検出", ratioPercent: 0, info: null };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pForehead = lmTo3D(landmarks[10], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pChin = lmTo3D(landmarks[152], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pEyeL = lmTo3D(landmarks[33], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pEyeR = lmTo3D(landmarks[263], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pCheekL = lmTo3D(landmarks[234], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pCheekR = lmTo3D(landmarks[454], w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const faceVert = sub3(pChin, pForehead);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const faceVertNorm = norm3(faceVert);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceVertNorm &lt; 1e-6) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { state: "判定不能", ratioPercent: 0, info: null };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const uVert = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>faceVert[0] / faceVertNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>faceVert[1] / faceVertNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>faceVert[2] / faceVertNorm</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 姿勢角度（度）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const eyeVec = sub3(pEyeR, pEyeL);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rollDeg = (Math.atan2(eyeVec[1], eyeVec[0]) * 180) / Math.PI;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pitchDeg = (Math.atan2(-faceVert[2], faceVert[1]) * 180) / Math.PI;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cheekVec = sub3(pCheekR, pCheekL);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const yawDeg = (Math.atan2(-cheekVec[2], cheekVec[0]) * 180) / Math.PI;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 口唇3D計測（0:上唇上縁, 13:上唇下縁, 14:下唇上縁）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pUpperTop = lmTo3D(landmarks[0], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pUpperBottom = lmTo3D(landmarks[13], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pLowerTop = lmTo3D(landmarks[14], w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const upperLipVec = sub3(pUpperBottom, pUpperTop);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipGapVec = sub3(pLowerTop, pUpperBottom);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const upperLipThickness3D = Math.abs(dot3(upperLipVec, uVert));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipGap3D = Math.max(0, dot3(lipGapVec, uVert));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (upperLipThickness3D &lt; 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { state: "判定不能", ratioPercent: 0, info: null };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ratioPercent = (lipGap3D / upperLipThickness3D) * 100.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const state = ratioPercent &gt;= thresholdPercent ? "開口" : "閉口";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isMirrored = mirrorCheck.checked;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const to2D = (lm) =&gt; [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(isMirrored ? 1 - lm.x : lm.x) * w,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lm.y * h</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ratioPercent,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>info: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>upperTop: to2D(landmarks[0]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>upperBottom: to2D(landmarks[13]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lowerTop: to2D(landmarks[14]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pitchDeg,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>yawDeg: isMirrored ? -yawDeg : yawDeg,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>rollDeg: isMirrored ? -rollDeg : rollDeg</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 角丸矩形描画ヘルパー</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function drawRoundRect(x, y, width, height, radius, fillStyle) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = fillStyle;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.moveTo(x + radius, y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.lineTo(x + width - radius, y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.quadraticCurveTo(x + width, y, x + width, y + radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.lineTo(x + width, y + height - radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.lineTo(x + radius, y + height);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.quadraticCurveTo(x, y + height, x, y + height - radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.lineTo(x, y + radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.quadraticCurveTo(x, y, x + radius, y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 映像＋リアルタイム情報＋口唇ガイド描画</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderOverlay(nowStr, analysis, thresholdPercent, liveStats) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const w = canvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const h = canvas.height;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isMirrored = mirrorCheck.checked;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 1. カメラ映像を描画</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isMirrored) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.translate(w, 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.scale(-1, 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.drawImage(video, 0, 0, w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.restore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 2. 口唇ポイント＆計測ライン描画</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.info) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { upperTop, upperBottom, lowerTop } = analysis.info;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineWidth = 2.5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = "#38bdf8";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.moveTo(upperTop[0], upperTop[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineTo(upperBottom[0], upperBottom[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = "#facc15";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.moveTo(upperBottom[0], upperBottom[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineTo(lowerTop[0], lowerTop[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dots = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[upperTop, "#38bdf8"],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[upperBottom, "#4ade80"],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[lowerTop, "#fb923c"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const [pt, color] of dots) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.fillStyle = color;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 3. 左上ステータスオーバーレイ（動画にも焼き込まれます）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scale = Math.max(0.75, Math.min(1.15, w / 1280));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pad = 16 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const panelW = 540 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const panelH = (liveStats ? 206 : 174) * scale;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(pad, pad, panelW, panelH, 10 * scale, "rgba(0, 0, 0, 0.72)");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.textBaseline = "top";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(21 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(`日時: ${nowStr}`, pad + 14 * scale, pad + 12 * scale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 開閉バッジ</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let badgeColor = "rgba(100, 116, 139, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let stateLabel = `口の状態: ${analysis.state}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.state === "開口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>badgeColor = "rgba(220, 38, 38, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>stateLabel = `口の状態: 開口（開いている） [${analysis.ratioPercent.toFixed(1)}%]`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (analysis.state === "閉口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>badgeColor = "rgba(22, 163, 74, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>stateLabel = `口の状態: 閉口（閉じている） [${analysis.ratioPercent.toFixed(1)}%]`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 12 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 46 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>panelW - 24 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>44 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>8 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>badgeColor</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(20 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(stateLabel, pad + 24 * scale, pad + 56 * scale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 閾値表示</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#e2e8f0";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `${Math.round(16 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`判定基準: 3D姿勢補正後 上唇厚みの ${thresholdPercent.toFixed(1)}% 以上で開口`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 14 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 102 * scale</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 姿勢角度表示</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.info) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { pitchDeg, yawDeg, rollDeg } = analysis.info;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const maxTilt = Math.max(Math.abs(pitchDeg), Math.abs(yawDeg), Math.abs(rollDeg));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fmt = (v) =&gt; `${v &gt;= 0 ? "+" : ""}${Math.round(v)}°`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const warn = maxTilt &gt;= MAX_RECOMMENDED_ANGLE_DEG ? " ※傾き大" : "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = warn ? "#facc15" : "#86efac";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`姿勢補正ON (上下${fmt(pitchDeg)} 左右${fmt(yawDeg)} 傾${fmt(rollDeg)})${warn}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 14 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 130 * scale</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#94a3b8";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText("姿勢補正ON (顔検出待機中)", pad + 14 * scale, pad + 130 * scale);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 録画中の累積開口時間・開口率</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (liveStats) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#7dd3fc";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`累積開口時間: ${liveStats.openSec.toFixed(1)}秒 / ${liveStats.totalSec.toFixed(1)}秒（開口率 ${liveStats.openRate.toFixed(1)}%）`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 14 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 160 * scale</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 4. 録画中インジケーター（右上）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isRecording) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recW = 210 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recH = 44 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>drawRoundRect(w - recW - pad, pad, recW, recH, 8 * scale, "rgba(220, 38, 38, 0.9)");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.font = `bold ${Math.round(18 * scale)}px -apple-system, BlinkMacSystemFont, sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`● REC (${activeCodec ? activeCodec.label.split(" ")[0] : "VIDEO"})`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>w - recW - pad + 14 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 12 * scale</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 状態ごとの時間積算</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function accumulateDuration(nowPerf, currentState) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const dt = Math.max(0, (nowPerf - lastFramePerf) / 1000.0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastFramePerf = nowPerf;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState === "開口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openDurationSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (lastMouthState === "閉口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closedDurationSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>undetectedDurationSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState !== "開口" &amp;&amp; currentState === "開口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openEventCount += 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastMouthState = currentState;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ファイル保存（指定フォルダ直接書き込み or 標準ダウンロード）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function saveBlob(blob, filename) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (selectedDirHandle) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fileHandle = await selectedDirHandle.getFileHandle(filename, { create: true });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const writable = await fileHandle.createWritable();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await writable.write(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await writable.close();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `${selectedDirHandle.name}/${filename}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = filename;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; URL.revokeObjectURL(url), 5000);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return filename;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function csvEscape(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const s = String(value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 録画開始</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startRecording() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isRecording || !activeCodec) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const stream = canvas.captureStream(TARGET_FPS);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const options = activeCodec.mimeType</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? { mimeType: activeCodec.mimeType, videoBitsPerSecond: 2_500_000 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: { videoBitsPerSecond: 2_500_000 };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder = new MediaRecorder(stream, options);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.warn("指定コーデックで初期化失敗、デフォルトへ切替:", err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder = new MediaRecorder(stream);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recordedChunks = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mediaRecorder.ondataavailable = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (e.data &amp;&amp; e.data.size &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>recordedChunks.push(e.data);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recordStartDateStr = formatDateTime(now);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentFileStamp = formatFileStamp(now);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recordStartPerf = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastFramePerf = recordStartPerf;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastMouthState = "顔未検出";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closedDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>undetectedDurationSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openEventCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nextCsvElapsed = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>["日時", "口の状態", "開口比率(%)", "判定閾値(%)", "経過秒数(秒)", "累積開口時間(秒)", "累積開口率(%)"]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>mediaRecorder.start(1000);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isRecording = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>startBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stopBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cameraSelect.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusText.textContent = `録画中: mouth_record_${currentFileStamp}.${activeCodec.ext}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>summaryCard.innerHTML = "&lt;strong&gt;録画中...&lt;/strong&gt; 録画を停止すると総開口時間・開口率を集計して動画・CSVを同時保存します。";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 録画停止＆同時保存</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function stopRecording() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!isRecording || !mediaRecorder) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const stopPerf = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>accumulateDuration(stopPerf, lastMouthState);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isRecording = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const recordEndDateStr = formatDateTime(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stopBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusText.textContent = "動画とCSVを書き出しています...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const videoBlob = await new Promise((resolve) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder.onstop = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const mime = mediaRecorder.mimeType || activeCodec.mimeType || "video/webm";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>resolve(new Blob(recordedChunks, { type: mime }));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder.stop();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalRecSec = openDurationSec + closedDurationSec + undetectedDurationSec;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const validFaceSec = openDurationSec + closedDurationSec;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const openRateTotal = totalRecSec &gt; 0 ? (openDurationSec / totalRecSec) * 100.0 : 0.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const openRateValid = validFaceSec &gt; 0 ? (openDurationSec / validFaceSec) * 100.0 : 0.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// CSV末尾に集計サマリーを追加</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push([]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["=== 録画集計サマリー ==="]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["集計項目", "値", "単位"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["録画開始日時", recordStartDateStr, ""]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["録画終了日時", recordEndDateStr, ""]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総録画時間", totalRecSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総開口時間", openDurationSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総閉口時間", closedDurationSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["顔未検出時間", undetectedDurationSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口率（総録画時間比）", openRateTotal.toFixed(1), "%"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口率（顔検出時間比）", openRateValid.toFixed(1), "%"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口回数", openEventCount, "回"]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const csvText = "\uFEFF" + csvRows.map((row) =&gt; row.map(csvEscape).join(",")).join("\r\n");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const csvBlob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const videoFilename = `mouth_record_${currentFileStamp}.${activeCodec.ext}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const csvFilename = `mouth_record_${currentFileStamp}.csv`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const savedVideo = await saveBlob(videoBlob, videoFilename);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const savedCsv = await saveBlob(csvBlob, csvFilename);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>summaryCard.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;保存・集計完了&lt;/strong&gt;（動画: &lt;code&gt;${savedVideo}&lt;/code&gt; / CSV: &lt;code&gt;${savedCsv}&lt;/code&gt;）</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="summary-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総録画時間&lt;/div&gt;&lt;div class="v"&gt;${totalRecSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総開口時間&lt;/div&gt;&lt;div class="v"&gt;${openDurationSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総閉口時間&lt;/div&gt;&lt;div class="v"&gt;${closedDurationSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口率（全体比）&lt;/div&gt;&lt;div class="v"&gt;${openRateTotal.toFixed(1)} %&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口率（顔検出中比）&lt;/div&gt;&lt;div class="v"&gt;${openRateValid.toFixed(1)} %&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口回数&lt;/div&gt;&lt;div class="v"&gt;${openEventCount} 回&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "保存完了（待機中）";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "ファイル保存中にエラーが発生しました";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("ファイル保存に失敗しました: " + err.message);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recTimer.textContent = "録画時間: 00:00";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>startBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cameraSelect.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if ("showDirectoryPicker" in window) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pickFolderBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>startBtn.addEventListener("click", startRecording);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>stopBtn.addEventListener("click", stopRecording);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// メイン描画・解析ループ</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let latestAnalysis = { state: "顔未検出", ratioPercent: 0, info: null };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loop() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (video.readyState &gt;= 2 &amp;&amp; faceLandmarker) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nowPerf = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const thresholdPercent = getCurrentThreshold();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (video.currentTime !== lastVideoTime) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lastVideoTime = video.currentTime;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const detectTs = Math.max(nowPerf, lastDetectTs + 1);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lastDetectTs = detectTs;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const result = faceLandmarker.detectForVideo(video, detectTs);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const landmarks =</p>
+<p class="p1"><span class="Apple-converted-space">            </span>result.faceLandmarks &amp;&amp; result.faceLandmarks.length &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">              </span>? result.faceLandmarks[0]</p>
+<p class="p1"><span class="Apple-converted-space">              </span>: null;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestAnalysis = analyzeMouth(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>landmarks,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.width,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.height,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>thresholdPercent</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nowStr = formatDateTime(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let liveStats = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (isRecording) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>accumulateDuration(nowPerf, latestAnalysis.state);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const totalSec = Math.max(0, (nowPerf - recordStartPerf) / 1000.0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const openRate = totalSec &gt; 0 ? (openDurationSec / totalSec) * 100.0 : 0.0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>liveStats = { totalSec, openSec: openDurationSec, openRate };</p>
+<p class="p1"><span class="Apple-converted-space">          </span>recTimer.textContent = `録画時間: ${formatMmSs(totalSec)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (totalSec &gt;= nextCsvElapsed) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>csvRows.push([</p>
+<p class="p1"><span class="Apple-converted-space">              </span>nowStr,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestAnalysis.state,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestAnalysis.ratioPercent.toFixed(1),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>thresholdPercent.toFixed(1),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Math.round(nextCsvElapsed),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>openDurationSec.toFixed(2),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>openRate.toFixed(1)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>nextCsvElapsed += CSV_INTERVAL_SEC;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderOverlay(nowStr, latestAnalysis, thresholdPercent, liveStats);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>requestAnimationFrame(loop);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 初期化処理</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function init() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>activeCodec = detectBestVideoCodec();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeCodec) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>codecBadge.textContent = `録画形式: ${activeCodec.label}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>codecBadge.textContent = "録画非対応ブラウザ";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>codecBadge.style.background = "#dc2626";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "MediaPipe 顔認識モデルを読み込んでいます...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const filesetResolver = await FilesetResolver.forVisionTasks(WASM_URL);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>runningMode: "VIDEO",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numFaces: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minFaceDetectionConfidence: 0.5,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minFacePresenceConfidence: 0.5,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minTrackingConfidence: 0.5</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (gpuErr) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.warn("GPUデリゲート失敗、CPUモードで再初期化します:", gpuErr);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: MODEL_URL, delegate: "CPU" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>runningMode: "VIDEO",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numFaces: 1</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "カメラへのアクセスを許可してください...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await startCamera();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "準備完了（待機中）";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeCodec) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>startBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>requestAnimationFrame(loop);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "初期化エラー: " + err.message;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"初期化に失敗しました。\n\n" +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"・https:// または http://localhost 経由で開いているか\n" +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"・ブラウザのカメラアクセス許可がオンになっているか\n" +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"をご確認ください。\n\n詳細: " + err.message</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>init();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
