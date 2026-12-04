@@ -17,7 +17,7 @@
 <p class="p1">&lt;head&gt;</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;口唇開閉モニター＆録画アプリ（ブラウザ版）&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;口唇開閉・鼻口呼吸モニター＆録画アプリ（ブラウザ版）&lt;/title&gt;</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>--bg: #0f172a;</p>
@@ -26,8 +26,10 @@
 <p class="p1"><span class="Apple-converted-space">      </span>--text: #f8fafc;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>--muted: #94a3b8;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>--danger: #dc2626;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--warn: #d97706;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>--success: #16a34a;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>--primary: #2563eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--cyan: #0891b2;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>body {</p>
@@ -38,7 +40,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1120px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1160px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
@@ -53,14 +55,22 @@
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badges {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 4px 10px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>background: #1d4ed8;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge.secondary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0f766e;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.panel {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>background: var(--panel);</p>
@@ -79,7 +89,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: #e2e8f0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>select, input[type="number"] {</p>
@@ -88,17 +98,17 @@
 <p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>input[type="range"] {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 180px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 160px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>accent-color: #3b82f6;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>button {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
@@ -110,9 +120,9 @@
 <p class="p1"><span class="Apple-converted-space">    </span>.btn-start { background: var(--danger); padding: 10px 18px; }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.btn-stop { background: #64748b; padding: 10px 18px; }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.btn-primary { background: var(--primary); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary { background: #334155; font-size: 0.85rem; padding: 6px 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary { background: #334155; font-size: 0.82rem; padding: 6px 10px; }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.status-text {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: #38bdf8;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
@@ -122,7 +132,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.folder-info {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.stage {</p>
@@ -136,28 +146,107 @@
 <p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>min-height: 360px;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas#canvas {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>height: auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-height: 70vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 68vh;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>object-fit: contain;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>video {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video { display: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* パーツ別呼吸モニタリングパネル */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-dashboard {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--panel);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #475569;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-pill.nasal { background: var(--success); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-pill.mouth { background: var(--danger); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-pill.mixed { background: var(--warn); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-pill.hold { background: #64748b; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breath-meta {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #cbd5e1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.parts-grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.part-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.part-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #7dd3fc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.part-val {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wave-wrap {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wave-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas#waveCanvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 64px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.summary-card {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>background: #0b2419;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #15803d;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.summary-grid {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px 12px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.summary-item {</p>
@@ -165,20 +254,23 @@
 <p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .k { font-size: 0.78rem; color: #86efac; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .v { font-size: 1.05rem; font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .k { font-size: 0.76rem; color: #86efac; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.summary-item .v { font-size: 1.0rem; font-weight: 700; }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>.note {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.55;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
 <p class="p1">&lt;/head&gt;</p>
 <p class="p1">&lt;body&gt;</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;口唇開閉モニター＆録画アプリ（3D姿勢補正 / CSV同期集計）&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="codecBadge" class="badge"&gt;録画形式を確認中...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;口唇開閉・鼻口呼吸モニター＆録画アプリ（肩から上の複合解析 / CSV同期）&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="badges"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="poseBadge" class="badge secondary"&gt;姿勢モデル読込中...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="codecBadge" class="badge"&gt;録画形式を確認中...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 1段目：カメラ・保存先設定 --&gt;</p>
@@ -202,14 +294,24 @@
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 2段目：判定閾値パラメータ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 2段目：開口閾値＆呼吸判定ウィンドウ設定 --&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="thresholdRange"&gt;&lt;strong&gt;開口判定閾値（上唇厚みの %）:&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="thresholdRange"&gt;&lt;strong&gt;開口閾値（上唇 %）:&lt;/strong&gt;&lt;/label&gt;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="thresholdRange" type="range" min="10" max="150" step="0.5" value="50" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="thresholdInput" type="number" min="10" max="300" step="1" value="50.0" style="width: 78px;" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="thresholdInput" type="number" min="10" max="300" step="1" value="50.0" style="width: 72px;" /&gt;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetThresholdBtn" class="btn-secondary" type="button"&gt;50%に戻す&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetThresholdBtn" class="btn-secondary" type="button"&gt;50%&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="windowSelect"&gt;&lt;strong&gt;呼吸判定の評価時間窓:&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="windowSelect"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="10"&gt;10秒（応答優先）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="15" selected&gt;15秒（標準・推奨）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="20"&gt;20秒（安定重視）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="30"&gt;30秒（長期平均）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
@@ -218,7 +320,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="startBtn" class="btn-start" type="button" disabled&gt;● 録画スタート&lt;/button&gt;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="stopBtn" class="btn-stop" type="button" disabled&gt;■ 録画ストップ&lt;/button&gt;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="recTimer" class="rec-timer"&gt;録画時間: 00:00&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="statusText" class="status-text"&gt;顔認識モデルを読み込んでいます...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="statusText" class="status-text"&gt;顔認識・姿勢認識モデルを読み込んでいます...&lt;/span&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 映像キャンバス --&gt;</p>
@@ -227,20 +329,63 @@
 <p class="p1"><span class="Apple-converted-space">      </span>&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- パーツ別呼吸モニタリングダッシュボード --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="breath-dashboard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="breath-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;現在の複合呼吸判定:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="breathPill" class="breath-pill hold"&gt;データ収集中...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="breath-meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="breathScoreMeta"&gt;口呼吸スコア: -- / 100点&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="breathBpmMeta"&gt;推定呼吸数: -- 回/分&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="breathConfMeta"&gt;信頼度: --&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="parts-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="part-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="part-title"&gt;&lt;span&gt;① 口唇（Lips）&lt;/span&gt;&lt;span id="partLipBadge"&gt;--&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="partLipDetail" class="part-val"&gt;窓内開口率: --% / 呼吸同期: --&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="part-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="part-title"&gt;&lt;span&gt;② 鼻翼・鼻孔（Nose）&lt;/span&gt;&lt;span id="partNoseBadge"&gt;--&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="partNoseDetail" class="part-val"&gt;鼻翼呼吸同期: -- / 鼻孔変化: --&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="part-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="part-title"&gt;&lt;span&gt;③ 下顎・頭部姿勢&lt;/span&gt;&lt;span id="partJawBadge"&gt;--&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="partJawDetail" class="part-val"&gt;姿勢(上下/傾き): -- / 下顎同期: --&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="part-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="part-title"&gt;&lt;span&gt;④ 肩・上胸部（Shoulders）&lt;/span&gt;&lt;span id="partShoulderBadge"&gt;--&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="partShoulderDetail" class="part-val"&gt;肩呼吸振幅: -- / 波形SNR: --&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="wave-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="wave-label"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;リアルタイム呼吸帯域波形（青：肩・上胸部 / 黄：口唇ギャップ / 緑：鼻翼）&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="waveNote"&gt;肩から上が映るように正面に座ってください&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="waveCanvas" width="900" height="64"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 集計結果カード --&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="summaryCard" class="summary-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;録画集計結果:&lt;/strong&gt; 録画を停止すると総開口時間・開口率・開口回数がここに自動表示され、CSV末尾にも出力されます。</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;録画集計結果:&lt;/strong&gt; 録画を停止すると総開口時間・開口率に加えて、鼻呼吸／口呼吸の割合と平均推定呼吸数がここに表示され、CSV末尾にも出力されます。</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="note"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>※ カメラ映像・解析データはすべてお使いの端末のブラウザ内のみで処理されます（外部送信なし）。&lt;br /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>※ 録画コーデックはブラウザ対応に応じて H.265 (HEVC / MP4) を最優先し、非対応ブラウザでは H.264 (MP4) または WebM へ自動切替します。</p>
+<p class="p1"><span class="Apple-converted-space">      </span>※ 本アプリの呼吸判定は、肩から上の映像（口唇・鼻翼・下顎/姿勢・肩/上胸部）の視覚特徴を一定時間（評価時間窓）統合して行う&lt;strong&gt;推定・スクリーニング支援機能&lt;/strong&gt;であり、医学的診断装置ではありません。&lt;br /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>※ すべての解析処理と録画・CSV出力はお使いのブラウザ内で完結し、映像が外部サーバーへ送信されることはありません。</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">  </span>&lt;script type="module"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>import {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>FaceLandmarker,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>PoseLandmarker,</p>
 <p class="p1"><span class="Apple-converted-space">      </span>FilesetResolver</p>
 <p class="p1"><span class="Apple-converted-space">    </span>} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";</p>
 <p class="p2"><br></p>
@@ -249,8 +394,14 @@
 <p class="p1"><span class="Apple-converted-space">    </span>const TARGET_FPS = 20;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const CSV_INTERVAL_SEC = 5.0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const MAX_RECOMMENDED_ANGLE_DEG = 35.0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const MODEL_URL =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const SAMPLE_RATE_HZ = 10; // 呼吸信号解析用のリサンプリング周波数 (10Hz)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const RESP_MIN_HZ = 0.12;<span class="Apple-converted-space">  </span>// 7.2 回/分</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const RESP_MAX_HZ = 0.45;<span class="Apple-converted-space">  </span>// 27.0 回/分</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const FACE_MODEL_URL =</p>
 <p class="p1"><span class="Apple-converted-space">      </span>"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const POSE_MODEL_URL =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const WASM_URL =</p>
 <p class="p1"><span class="Apple-converted-space">      </span>"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";</p>
 <p class="p2"><br></p>
@@ -258,6 +409,9 @@
 <p class="p1"><span class="Apple-converted-space">    </span>const video = document.getElementById("video");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById("canvas");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const ctx = canvas.getContext("2d");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const waveCanvas = document.getElementById("waveCanvas");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const waveCtx = waveCanvas.getContext("2d");</p>
+<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>const cameraSelect = document.getElementById("cameraSelect");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const refreshCamBtn = document.getElementById("refreshCamBtn");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const mirrorCheck = document.getElementById("mirrorCheck");</p>
@@ -266,19 +420,69 @@
 <p class="p1"><span class="Apple-converted-space">    </span>const thresholdRange = document.getElementById("thresholdRange");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const thresholdInput = document.getElementById("thresholdInput");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const resetThresholdBtn = document.getElementById("resetThresholdBtn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const windowSelect = document.getElementById("windowSelect");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const startBtn = document.getElementById("startBtn");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const stopBtn = document.getElementById("stopBtn");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const recTimer = document.getElementById("recTimer");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const statusText = document.getElementById("statusText");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const codecBadge = document.getElementById("codecBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const poseBadge = document.getElementById("poseBadge");</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const summaryCard = document.getElementById("summaryCard");</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 状態変数</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 呼吸ダッシュボードDOM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const breathPill = document.getElementById("breathPill");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const breathScoreMeta = document.getElementById("breathScoreMeta");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const breathBpmMeta = document.getElementById("breathBpmMeta");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const breathConfMeta = document.getElementById("breathConfMeta");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partLipBadge = document.getElementById("partLipBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partLipDetail = document.getElementById("partLipDetail");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partNoseBadge = document.getElementById("partNoseBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partNoseDetail = document.getElementById("partNoseDetail");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partJawBadge = document.getElementById("partJawBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partJawDetail = document.getElementById("partJawDetail");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partShoulderBadge = document.getElementById("partShoulderBadge");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const partShoulderDetail = document.getElementById("partShoulderDetail");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// オフスクリーン（肩・上胸部および鼻孔ROIの微細輝度・オプティカルフロー解析用）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tinyW = 160;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tinyH = 90;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tinyCanvas = document.createElement("canvas");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tinyCanvas.width = tinyW;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tinyCanvas.height = tinyH;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tinyCtx = tinyCanvas.getContext("2d", { willReadFrequently: true });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let prevGray = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let cumulativeChestFlow = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// MediaPipe・カメラ状態</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let faceLandmarker = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let poseLandmarker = null;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let activeStream = null;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let selectedDirHandle = null;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let lastVideoTime = -1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let lastDetectTs = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastFaceTs = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastPoseTs = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastPoseRunPerf = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastBreathEvalPerf = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let latestShoulderPose = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// パーツ別時系列バッファ（評価ウィンドウ計算用）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let partHistory = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let latestBreathResult = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state: "データ収集中",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>confidence: "低",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bpm: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>progressPct: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lipOpenWinPct: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lipRespSync: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>noseRespSync: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>jawRespSync: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>shoulderAmp: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>respSnr: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isSpeaking: false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pitchAvg: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waves: { chest: [], lip: [], nose: [] }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>// 録画・集計関連</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let isRecording = false;</p>
@@ -290,6 +494,7 @@
 <p class="p1"><span class="Apple-converted-space">    </span>let currentFileStamp = "";</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let lastFramePerf = 0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let lastMouthState = "顔未検出";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastBreathStateForRec = "データ収集中";</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let nextCsvElapsed = 0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let csvRows = [];</p>
 <p class="p2"><br></p>
@@ -297,6 +502,13 @@
 <p class="p1"><span class="Apple-converted-space">    </span>let closedDurationSec = 0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let undetectedDurationSec = 0;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>let openEventCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 呼吸状態別の時間集計</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let nasalBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let mouthBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let mixedBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let otherBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let bpmSamples = [];</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>// URLパラメータ (?threshold=60) の反映</p>
 <p class="p1"><span class="Apple-converted-space">    </span>const urlParams = new URLSearchParams(window.location.search);</p>
@@ -312,7 +524,10 @@
 <p class="p1"><span class="Apple-converted-space">      </span>return Math.min(300, Math.max(1, v));</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 閾値UIの同期</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getWindowSec() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return parseFloat(windowSelect.value) || 15;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>thresholdRange.addEventListener("input", () =&gt; {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>thresholdInput.value = parseFloat(thresholdRange.value).toFixed(1);</p>
 <p class="p1"><span class="Apple-converted-space">    </span>});</p>
@@ -328,9 +543,7 @@
 <p class="p1"><span class="Apple-converted-space">    </span>});</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>// 日時フォーマット関数</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function pad2(n) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return String(n).padStart(2, "0");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function pad2(n) { return String(n).padStart(2, "0"); }</p>
 <p class="p1"><span class="Apple-converted-space">    </span>function formatDateTime(d) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>return (</p>
 <p class="p1"><span class="Apple-converted-space">        </span>`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ` +</p>
@@ -348,7 +561,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 録画コーデックの自動判定（H.265最優先）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 録画コーデック自動判定（H.265最優先）</p>
 <p class="p1"><span class="Apple-converted-space">    </span>function detectBestVideoCodec() {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const candidates = [</p>
 <p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/mp4;codecs=hvc1", ext: "mp4", label: "H.265 (HEVC)" },</p>
@@ -359,18 +572,14 @@
 <p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "video/webm;codecs=vp8", ext: "webm", label: "WebM (VP8)" },</p>
 <p class="p1"><span class="Apple-converted-space">        </span>{ mimeType: "", ext: "webm", label: "WebM" }</p>
 <p class="p1"><span class="Apple-converted-space">      </span>];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (typeof MediaRecorder === "undefined") {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return null;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (typeof MediaRecorder === "undefined") return null;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>for (const c of candidates) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (!c.mimeType || MediaRecorder.isTypeSupported(c.mimeType)) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>return c;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!c.mimeType || MediaRecorder.isTypeSupported(c.mimeType)) return c;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">      </span>return candidates[candidates.length - 1];</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// フォルダ選択（File System Access API: Chrome / Edge対応）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// フォルダ選択</p>
 <p class="p1"><span class="Apple-converted-space">    </span>if (!("showDirectoryPicker" in window)) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.disabled = true;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.title = "このブラウザはフォルダ直接指定に非対応のため、標準ダウンロードフォルダへ保存します";</p>
@@ -385,13 +594,12 @@
 <p class="p1"><span class="Apple-converted-space">        </span>folderLabel.textContent = `保存先フォルダ: ${selectedDirHandle.name}（動画・CSV直接保存）`;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>if (err.name !== "AbortError") {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>console.error(err);</p>
 <p class="p1"><span class="Apple-converted-space">          </span>alert("フォルダ選択に失敗しました。標準ダウンロードフォルダを使用します。");</p>
 <p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>});</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// カメラ一覧取得</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// カメラ一覧・起動</p>
 <p class="p1"><span class="Apple-converted-space">    </span>async function populateCameras(currentDeviceId = null) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const devices = await navigator.mediaDevices.enumerateDevices();</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const videoInputs = devices.filter((d) =&gt; d.kind === "videoinput");</p>
@@ -400,14 +608,11 @@
 <p class="p1"><span class="Apple-converted-space">        </span>const opt = document.createElement("option");</p>
 <p class="p1"><span class="Apple-converted-space">        </span>opt.value = dev.deviceId;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>opt.textContent = dev.label || `カメラ ${idx + 1}`;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (currentDeviceId &amp;&amp; dev.deviceId === currentDeviceId) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>opt.selected = true;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentDeviceId &amp;&amp; dev.deviceId === currentDeviceId) opt.selected = true;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>cameraSelect.appendChild(opt);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>});</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// カメラ起動</p>
 <p class="p1"><span class="Apple-converted-space">    </span>async function startCamera(deviceId = null) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (activeStream) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>activeStream.getTracks().forEach((t) =&gt; t.stop());</p>
@@ -418,16 +623,16 @@
 <p class="p1"><span class="Apple-converted-space">          </span>? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }</p>
 <p class="p1"><span class="Apple-converted-space">          </span>: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }</p>
 <p class="p1"><span class="Apple-converted-space">      </span>};</p>
-<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>activeStream = await navigator.mediaDevices.getUserMedia(constraints);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>video.srcObject = activeStream;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>await new Promise((resolve) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>video.onloadedmetadata = () =&gt; resolve();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await new Promise((resolve) =&gt; { video.onloadedmetadata = () =&gt; resolve(); });</p>
 <p class="p1"><span class="Apple-converted-space">      </span>await video.play();</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>canvas.width = video.videoWidth || 1280;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>canvas.height = video.videoHeight || 720;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>prevGray = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cumulativeChestFlow = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partHistory = [];</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const activeTrack = activeStream.getVideoTracks()[0];</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const settings = activeTrack ? activeTrack.getSettings() : {};</p>
@@ -444,29 +649,19 @@
 <p class="p1"><span class="Apple-converted-space">        </span>await startCamera(cameraSelect.value);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "準備完了（待機中）";</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "カメラの切替に失敗しました";</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>refreshCamBtn.addEventListener("click", () =&gt; populateCameras(cameraSelect.value));</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>// 3Dベクトル計算ヘルパー</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function lmTo3D(lm, w, h) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return [lm.x * w, lm.y * h, lm.z * w];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function sub3(a, b) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function dot3(a, b) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function norm3(a) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return Math.hypot(a[0], a[1], a[2]);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function lmTo3D(lm, w, h) { return [lm.x * w, lm.y * h, lm.z * w]; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function norm3(a) { return Math.hypot(a[0], a[1], a[2]); }</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 3D姿勢補正付き口唇開閉解析</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function analyzeMouth(landmarks, w, h, thresholdPercent) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 顔パーツ（口唇・鼻翼・下顎・頭部姿勢）の3D解析</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function analyzeFaceParts(landmarks, w, h, thresholdPercent) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (!landmarks || landmarks.length &lt; 455) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>return { state: "顔未検出", ratioPercent: 0, info: null };</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
@@ -480,32 +675,26 @@
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const faceVert = sub3(pChin, pForehead);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const faceVertNorm = norm3(faceVert);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (faceVertNorm &lt; 1e-6) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const interOcular = norm3(sub3(pEyeR, pEyeL));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceVertNorm &lt; 1e-6 || interOcular &lt; 1e-6) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>return { state: "判定不能", ratioPercent: 0, info: null };</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const uVert = [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>faceVert[0] / faceVertNorm,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>faceVert[1] / faceVertNorm,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>faceVert[2] / faceVertNorm</p>
-<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const uVert = [faceVert[0] / faceVertNorm, faceVert[1] / faceVertNorm, faceVert[2] / faceVertNorm];</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 姿勢角度（度）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 3D姿勢角</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const eyeVec = sub3(pEyeR, pEyeL);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const rollDeg = (Math.atan2(eyeVec[1], eyeVec[0]) * 180) / Math.PI;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const pitchDeg = (Math.atan2(-faceVert[2], faceVert[1]) * 180) / Math.PI;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const cheekVec = sub3(pCheekR, pCheekL);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const yawDeg = (Math.atan2(-cheekVec[2], cheekVec[0]) * 180) / Math.PI;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 口唇3D計測（0:上唇上縁, 13:上唇下縁, 14:下唇上縁）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ① 口唇（3D縦軸射影）</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const pUpperTop = lmTo3D(landmarks[0], w, h);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const pUpperBottom = lmTo3D(landmarks[13], w, h);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const pLowerTop = lmTo3D(landmarks[14], w, h);</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const upperLipVec = sub3(pUpperBottom, pUpperTop);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const lipGapVec = sub3(pLowerTop, pUpperBottom);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const upperLipThickness3D = Math.abs(dot3(upperLipVec, uVert));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const lipGap3D = Math.max(0, dot3(lipGapVec, uVert));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const upperLipThickness3D = Math.abs(dot3(sub3(pUpperBottom, pUpperTop), uVert));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipGap3D = Math.max(0, dot3(sub3(pLowerTop, pUpperBottom), uVert));</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (upperLipThickness3D &lt; 1.0) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>return { state: "判定不能", ratioPercent: 0, info: null };</p>
@@ -513,20 +702,55 @@
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const ratioPercent = (lipGap3D / upperLipThickness3D) * 100.0;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const state = ratioPercent &gt;= thresholdPercent ? "開口" : "閉口";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipGapNorm = lipGap3D / interOcular;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ② 鼻翼幅（左右鼻翼外縁 48-278 と 102-331 の平均を両目幅で正規化）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarW1 = norm3(sub3(lmTo3D(landmarks[278], w, h), lmTo3D(landmarks[48], w, h)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarW2 = norm3(sub3(lmTo3D(landmarks[331], w, h), lmTo3D(landmarks[102], w, h)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarWidthNorm = ((alarW1 + alarW2) * 0.5) / interOcular;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ③ 下顎位（鼻下点 2 -&gt; 顎先 152 を両目幅で正規化）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pSubnasale = lmTo3D(landmarks[2], w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const jawNorm = Math.abs(dot3(sub3(pChin, pSubnasale), uVert)) / interOcular;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const isMirrored = mirrorCheck.checked;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const to2D = (lm) =&gt; [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>(isMirrored ? 1 - lm.x : lm.x) * w,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>lm.y * h</p>
-<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const to2D = (lm) =&gt; [(isMirrored ? 1 - lm.x : lm.x) * w, lm.y * h];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 鼻孔ROI（非反転の正規化座標、オプティカルフロー・輝度解析用）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nostrilRoiNorm = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>x: Math.min(landmarks[48].x, landmarks[278].x),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>y: landmarks[1].y,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>w: Math.abs(landmarks[278].x - landmarks[48].x),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h: Math.max(0.015, Math.abs(landmarks[2].y - landmarks[1].y) * 1.4)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 肩・上胸部のフォールバックROI（Pose未検出時に顎先と顔幅から推定）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const faceCenterX = (landmarks[234].x + landmarks[454].x) * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const faceWidthNorm = Math.abs(landmarks[454].x - landmarks[234].x);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fallbackChestRoi = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>x: Math.max(0.05, faceCenterX - faceWidthNorm * 1.05),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>y: Math.min(0.88, landmarks[152].y + faceWidthNorm * 0.25),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>w: Math.min(0.9, faceWidthNorm * 2.1),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h: 0.14</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>return {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>state,</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ratioPercent,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipGapNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alarWidthNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>jawNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>interOcularNorm: interOcular / w,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pitchDeg,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nostrilRoiNorm,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fallbackChestRoi,</p>
 <p class="p1"><span class="Apple-converted-space">        </span>info: {</p>
 <p class="p1"><span class="Apple-converted-space">          </span>upperTop: to2D(landmarks[0]),</p>
 <p class="p1"><span class="Apple-converted-space">          </span>upperBottom: to2D(landmarks[13]),</p>
 <p class="p1"><span class="Apple-converted-space">          </span>lowerTop: to2D(landmarks[14]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alarL: to2D(landmarks[48]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alarR: to2D(landmarks[278]),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>chin: to2D(landmarks[152]),</p>
 <p class="p1"><span class="Apple-converted-space">          </span>pitchDeg,</p>
 <p class="p1"><span class="Apple-converted-space">          </span>yawDeg: isMirrored ? -yawDeg : yawDeg,</p>
 <p class="p1"><span class="Apple-converted-space">          </span>rollDeg: isMirrored ? -rollDeg : rollDeg</p>
@@ -534,7 +758,443 @@
 <p class="p1"><span class="Apple-converted-space">      </span>};</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 角丸矩形描画ヘルパー</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// オフスクリーン輝度解析：肩・上胸部ROIの垂直オプティカルフロー &amp; 鼻孔ROI輝度変化</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function extractRoiMotion(chestRoiNorm, nostrilRoiNorm) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tinyCtx.drawImage(video, 0, 0, tinyW, tinyH);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rgba = tinyCtx.getImageData(0, 0, tinyW, tinyH).data;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gray = new Float32Array(tinyW * tinyH);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0, j = 0; i &lt; gray.length; i++, j += 4) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gray[i] = 0.299 * rgba[j] + 0.587 * rgba[j + 1] + 0.114 * rgba[j + 2];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 鼻孔周辺平均輝度</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let nostrilLuma = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (nostrilRoiNorm) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x0 = Math.max(0, Math.floor(nostrilRoiNorm.x * tinyW));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const y0 = Math.max(0, Math.floor(nostrilRoiNorm.y * tinyH));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x1 = Math.min(tinyW - 1, Math.ceil((nostrilRoiNorm.x + nostrilRoiNorm.w) * tinyW));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const y1 = Math.min(tinyH - 1, Math.ceil((nostrilRoiNorm.y + nostrilRoiNorm.h) * tinyH));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let sum = 0, cnt = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let y = y0; y &lt;= y1; y++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>for (let x = x0; x &lt;= x1; x++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sum += gray[y * tinyW + x];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cnt++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nostrilLuma = cnt &gt; 0 ? sum / cnt : 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 肩・上胸部ROIの垂直1Dグラディエントベース・オプティカルフロー（Lucas-Kanadeの垂直成分）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let dyFrame = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (prevGray &amp;&amp; chestRoiNorm) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x0 = Math.max(1, Math.floor(chestRoiNorm.x * tinyW));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const y0 = Math.max(1, Math.floor(chestRoiNorm.y * tinyH));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x1 = Math.min(tinyW - 2, Math.ceil((chestRoiNorm.x + chestRoiNorm.w) * tinyW));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const y1 = Math.min(tinyH - 2, Math.ceil((chestRoiNorm.y + chestRoiNorm.h) * tinyH));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let num = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let den = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let y = y0; y &lt;= y1; y++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const row = y * tinyW;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>for (let x = x0; x &lt;= x1; x++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const idx = row + x;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const iy = (gray[idx + tinyW] - gray[idx - tinyW]) * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const it = gray[idx] - prevGray[idx];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>num += iy * it;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>den += iy * iy;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (den &gt; 50) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 画面上向き（吸気で肩が上がる）を正とする</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dyFrame = Math.max(-1.5, Math.min(1.5, num / (den + 1e-4)));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>prevGray = gray;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ドリフト抑制リーキー積分（上胸部の上下変位波形）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cumulativeChestFlow = cumulativeChestFlow * 0.985 + dyFrame;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { chestFlowVal: cumulativeChestFlow, nostrilLuma };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 呼吸帯域信号処理ユーティリティ ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resampleSeries(samples, key, tStart, tEnd, fs) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = Math.max(10, Math.floor((tEnd - tStart) * fs));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const out = new Float64Array(n);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let idx = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const t = tStart + i / fs;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>while (idx &lt; samples.length - 2 &amp;&amp; samples[idx + 1].t &lt; t) idx++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = samples[idx];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const b = samples[Math.min(samples.length - 1, idx + 1)];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dt = b.t - a.t;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const alpha = dt &gt; 1e-6 ? Math.max(0, Math.min(1, (t - a.t) / dt)) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>out[i] = a[key] * (1 - alpha) + b[key] * alpha;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return out;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function detrend(arr) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = arr.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let sumX = 0, sumY = 0, sumXX = 0, sumXY = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sumX += i;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sumY += arr[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sumXX += i * i;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sumXY += i * arr[i];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const denom = n * sumXX - sumX * sumX;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const slope = Math.abs(denom) &gt; 1e-9 ? (n * sumXY - sumX * sumY) / denom : 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const intercept = (sumY - slope * sumX) / n;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const res = new Float64Array(n);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>res[i] = arr[i] - (slope * i + intercept);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return res;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function rms(arr) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let s = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; arr.length; i++) s += arr[i] * arr[i];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return Math.sqrt(s / Math.max(1, arr.length));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 呼吸帯域 (0.12 - 0.45 Hz) のDFTフィルタリング＋主周波数抽出</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function bandpassResp(rawArr, fs) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const x = detrend(rawArr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = x.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const freqs = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let f = RESP_MIN_HZ; f &lt;= RESP_MAX_HZ + 1e-6; f += 0.01) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>freqs.push(f);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reList = new Float64Array(freqs.length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const imList = new Float64Array(freqs.length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let peakPower = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let sumPower = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let peakFreq = 0.25;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let k = 0; k &lt; freqs.length; k++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const w = (2 * Math.PI * freqs[k]) / fs;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let re = 0, im = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Hann窓でスペクトル漏れ低減</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (n - 1)));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const v = x[i] * win;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>re += v * Math.cos(w * i);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>im -= v * Math.sin(w * i);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reList[k] = re;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imList[k] = im;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const p = re * re + im * im;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sumPower += p;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (p &gt; peakPower) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>peakPower = p;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>peakFreq = freqs[k];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const avgPower = sumPower / Math.max(1, freqs.length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const snr = avgPower &gt; 1e-12 ? peakPower / avgPower : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 呼吸帯域成分を再構成</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const filtered = new Float64Array(n);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scale = 2.0 / n;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let val = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let k = 0; k &lt; freqs.length; k++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const ang = (2 * Math.PI * freqs[k] * i) / fs;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>val += reList[k] * Math.cos(ang) - imList[k] * Math.sin(ang);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>filtered[i] = val * scale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { filtered, peakFreq, snr, amp: rms(filtered) };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 位相差（±0.8秒）を許容した最大正規化相互相関 (0..1)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function maxAbsLagCorr(a, b, maxLagSamples = 8) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = Math.min(a.length, b.length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rmsA = rms(a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rmsB = rms(b);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rmsA &lt; 1e-9 || rmsB &lt; 1e-9) return 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let best = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let lag = -maxLagSamples; lag &lt;= maxLagSamples; lag++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let dot = 0, cnt = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; n; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const j = i + lag;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (j &gt;= 0 &amp;&amp; j &lt; n) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dot += a[i] * b[j];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cnt++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (cnt &gt; 10) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const corr = Math.abs(dot / (cnt * rmsA * rmsB));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (corr &gt; best) best = corr;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return Math.min(1.0, best);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 一定時間の窓データから複合呼吸判定を実行</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function evaluateBreathingWindow(nowSec) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const winSec = getWindowSec();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cutoff = nowSec - winSec;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partHistory = partHistory.filter((s) =&gt; s.t &gt;= cutoff);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (partHistory.length &lt; 15) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...latestBreathResult,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: "データ収集中",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>progressPct: 0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const spanSec = partHistory[partHistory.length - 1].t - partHistory[0].t;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const minRequiredSec = Math.max(8, winSec * 0.75);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const progressPct = Math.min(100, Math.round((spanSec / minRequiredSec) * 100));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const validFaceSamples = partHistory.filter((s) =&gt; s.faceValid);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const faceValidRate = validFaceSamples.length / partHistory.length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceValidRate &lt; 0.5) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...latestBreathResult,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: "判定不能（顔未検出）",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>confidence: "低",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>progressPct</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 窓内の口唇開口時間率 &amp; 姿勢平均</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const openCount = validFaceSamples.filter((s) =&gt; s.lipOpen).length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipOpenWinPct = (openCount / validFaceSamples.length) * 100.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pitchAvg =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>validFaceSamples.reduce((acc, s) =&gt; acc + s.pitchDeg, 0) / validFaceSamples.length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// リサンプリングして波形解析</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tStart = partHistory[0].t;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tEnd = partHistory[partHistory.length - 1].t;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const chestFlowSeries = resampleSeries(partHistory, "chestFlow", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderYSeries = resampleSeries(partHistory, "shoulderYNorm", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipGapSeries = resampleSeries(partHistory, "lipGapNorm", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipRatioSeries = resampleSeries(partHistory, "lipRatio", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarSeries = resampleSeries(partHistory, "alarWidthNorm", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nostrilLumaSeries = resampleSeries(partHistory, "nostrilLuma", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const jawSeries = resampleSeries(partHistory, "jawNorm", tStart, tEnd, SAMPLE_RATE_HZ);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 発話検知：口唇比率の急激な高周波変動（フレーム間差分のRMS）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let lipDiffSq = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 1; i &lt; lipRatioSeries.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const d = lipRatioSeries[i] - lipRatioSeries[i - 1];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipDiffSq += d * d;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipRapidRms = Math.sqrt(lipDiffSq / Math.max(1, lipRatioSeries.length - 1));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isSpeaking = lipRapidRms &gt; 18.0; // 会話・咀嚼などの急速な開閉</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 肩・上胸部の呼吸波形抽出（オプティカルフローとPose肩Yを統合）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const chestBp = bandpassResp(chestFlowSeries, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderBp = bandpassResp(shoulderYSeries, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderDetectedRate =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>partHistory.filter((s) =&gt; s.shoulderValid).length / partHistory.length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// より周期性SNRが高い方を主呼吸基準波形として採用</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const usePosePrimary = shoulderDetectedRate &gt; 0.6 &amp;&amp; shoulderBp.snr &gt; chestBp.snr * 1.15;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const primaryResp = usePosePrimary ? shoulderBp : chestBp;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bpm = primaryResp.peakFreq * 60.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 各パーツの呼吸帯域抽出</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipBp = bandpassResp(lipGapSeries, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarBp = bandpassResp(alarSeries, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nostrilBp = bandpassResp(nostrilLumaSeries, SAMPLE_RATE_HZ);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const jawBp = bandpassResp(jawSeries, SAMPLE_RATE_HZ);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 呼吸波形との同期度 (0..1)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lipRespSync = maxAbsLagCorr(primaryResp.filtered, lipBp.filtered, 8);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const alarSync = maxAbsLagCorr(primaryResp.filtered, alarBp.filtered, 8);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nostrilSync = maxAbsLagCorr(primaryResp.filtered, nostrilBp.filtered, 8);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const noseRespSync = Math.max(alarSync, nostrilSync * 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const jawRespSync = maxAbsLagCorr(primaryResp.filtered, jawBp.filtered, 8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 肩呼吸振幅（相対指標）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderAmp = shoulderDetectedRate &gt; 0.4 ? shoulderBp.amp * 1000 : chestBp.amp * 10;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 描画用の最新波形サンプル（正規化）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const normWave = (arr) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const m = Math.max(1e-6, ...Array.from(arr, (v) =&gt; Math.abs(v)));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return Array.from(arr, (v) =&gt; v / m);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const waves = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chest: normWave(primaryResp.filtered),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lip: normWave(lipBp.filtered),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nose: normWave(alarBp.filtered)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ウォームアップ期間中はデータ収集中とする</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (spanSec &lt; minRequiredSec) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: `データ収集中 (${progressPct}%)`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>confidence: "準備中",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>bpm: primaryResp.snr &gt; 1.8 ? bpm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>progressPct,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lipOpenWinPct,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lipRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>noseRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>jawRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>shoulderAmp,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>respSnr: primaryResp.snr,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>isSpeaking,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pitchAvg,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>waves</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isSpeaking) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: "会話・動作中（判定保留）",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>confidence: "保留",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>bpm: primaryResp.snr &gt; 2.0 ? bpm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>progressPct: 100,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lipOpenWinPct,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lipRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>noseRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>jawRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>shoulderAmp,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>respSnr: primaryResp.snr,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>isSpeaking: true,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pitchAvg,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>waves</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// === 複合口呼吸スコア算出 (0〜100点) ===</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 1. 口唇の持続開口 (最大45点)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let lipScore = (lipOpenWinPct / 100.0) * 45.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 2. 口唇・下顎の呼吸同期変動 (最大25点：開口している時のみ有効)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const openFactor = Math.min(1.0, lipOpenWinPct / 40.0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const oralSyncCombined = Math.max(lipRespSync, jawRespSync * 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const oralSyncScore = openFactor * oralSyncCombined * 25.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 3. 肩・上胸部の呼吸振幅・胸式優位傾向 (最大15点)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderEffort = Math.min(1.0, shoulderAmp / 6.0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shoulderScore = openFactor * shoulderEffort * 15.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 4. 鼻翼・鼻孔の呼吸同期活動 (-15点〜+10点)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>//<span class="Apple-converted-space">    </span>鼻翼が呼吸と強く同期していれば鼻呼吸エビデンスとして減点</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let noseAdj = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (noseRespSync &gt;= 0.55) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noseAdj = -15.0 * ((noseRespSync - 0.55) / 0.45);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (lipOpenWinPct &gt;= 50.0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noseAdj = 10.0 * ((0.55 - noseRespSync) / 0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 5. 頭部姿勢（顎の挙上傾向 Pitch &lt; -8° で補助加点 最大5点）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const postureScore = pitchAvg &lt; -8 ? Math.min(5.0, (Math.abs(pitchAvg) - 8) * 0.4) : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let totalScore = lipScore + oralSyncScore + shoulderScore + noseAdj + postureScore;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 物理的制約：評価時間窓の85%以上で口が閉じている場合は明確な「鼻呼吸」</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lipOpenWinPct &lt; 15.0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>totalScore = Math.min(totalScore, 15.0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>totalScore = Math.max(0, Math.min(100, totalScore));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 最終状態ラベル</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let state = "鼻呼吸";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lipOpenWinPct &lt; 15.0 || totalScore &lt; 35.0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = "鼻呼吸";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (totalScore &gt;= 60.0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = "口呼吸";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = "混合・口呼吸疑い";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 判定信頼度</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let confidence = "中";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lipOpenWinPct &lt; 15.0 &amp;&amp; faceValidRate &gt; 0.85) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence = "高";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (faceValidRate &gt; 0.85 &amp;&amp; primaryResp.snr &gt;= 2.2 &amp;&amp; shoulderDetectedRate &gt; 0.5) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence = "高";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (faceValidRate &lt; 0.7 || primaryResp.snr &lt; 1.5) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence = "低";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score: totalScore,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bpm: primaryResp.snr &gt;= 1.6 ? bpm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>progressPct: 100,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipOpenWinPct,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noseRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>jawRespSync,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>shoulderAmp,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>respSnr: primaryResp.snr,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>isSpeaking: false,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pitchAvg,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>waves</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 呼吸ダッシュボードUI更新</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateBreathDashboard(res) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breathPill.textContent = res.state;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breathPill.className = "breath-pill";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (res.state === "鼻呼吸") breathPill.classList.add("nasal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (res.state === "口呼吸") breathPill.classList.add("mouth");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (res.state.includes("混合")) breathPill.classList.add("mixed");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else breathPill.classList.add("hold");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>breathScoreMeta.textContent = `口呼吸スコア: ${res.score.toFixed(0)} / 100点`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breathBpmMeta.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>res.bpm &gt; 0 ? `推定呼吸数: ${res.bpm.toFixed(1)} 回/分` : "推定呼吸数: 計測中";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breathConfMeta.textContent = `信頼度: ${res.confidence}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>partLipBadge.textContent = res.isSpeaking ? "発話検知" : `開口 ${res.lipOpenWinPct.toFixed(0)}%`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partLipDetail.textContent = `窓内開口率: ${res.lipOpenWinPct.toFixed(1)}% / 呼吸同期: ${(res.lipRespSync * 100).toFixed(0)}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>partNoseBadge.textContent = res.noseRespSync &gt;= 0.55 ? "鼻活動あり" : "弱";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partNoseDetail.textContent = `鼻翼・鼻孔 呼吸同期: ${(res.noseRespSync * 100).toFixed(0)}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>partJawBadge.textContent = res.pitchAvg &lt; -8 ? "顎挙上傾向" : "標準";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partJawDetail.textContent = `平均上下角: ${res.pitchAvg &gt;= 0 ? "+" : ""}${res.pitchAvg.toFixed(1)}° / 下顎同期: ${(res.jawRespSync * 100).toFixed(0)}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>partShoulderBadge.textContent = res.respSnr &gt;= 2.0 ? "周期良好" : "微弱";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>partShoulderDetail.textContent = `肩振幅指標: ${res.shoulderAmp.toFixed(1)} / 波形SNR: ${res.respSnr.toFixed(1)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 呼吸波形ミニグラフ描画</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const w = waveCanvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const h = waveCanvas.height;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.clearRect(0, 0, w, h);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.strokeStyle = "#334155";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.moveTo(0, h / 2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.lineTo(w, h / 2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>waveCtx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const drawLine = (arr, color, width) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!arr || arr.length &lt; 2) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>waveCtx.strokeStyle = color;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>waveCtx.lineWidth = width;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>waveCtx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; arr.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const x = (i / (arr.length - 1)) * w;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const y = h / 2 - arr[i] * (h * 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (i === 0) waveCtx.moveTo(x, y);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>else waveCtx.lineTo(x, y);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>waveCtx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawLine(res.waves.chest, "#38bdf8", 2.2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawLine(res.waves.lip, "#facc15", 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawLine(res.waves.nose, "#4ade80", 1.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 角丸矩形ヘルパー</p>
 <p class="p1"><span class="Apple-converted-space">    </span>function drawRoundRect(x, y, width, height, radius, fillStyle) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.save();</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = fillStyle;</p>
@@ -553,13 +1213,13 @@
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.restore();</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 映像＋リアルタイム情報＋口唇ガイド描画</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderOverlay(nowStr, analysis, thresholdPercent, liveStats) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 映像＋全パーツガイド＋口開閉＆呼吸判定オーバーレイ描画（動画焼付け）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderOverlay(nowStr, faceRes, breathRes, shoulderOverlay, thresholdPercent, liveStats) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const w = canvas.width;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const h = canvas.height;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const isMirrored = mirrorCheck.checked;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 1. カメラ映像を描画</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 1. カメラ映像</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.save();</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (isMirrored) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.translate(w, 0);</p>
@@ -568,11 +1228,10 @@
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.drawImage(video, 0, 0, w, h);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.restore();</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 2. 口唇ポイント＆計測ライン描画</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.info) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const { upperTop, upperBottom, lowerTop } = analysis.info;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 2. 顔パーツガイド（口唇・鼻翼）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceRes.info) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { upperTop, upperBottom, lowerTop, alarL, alarR } = faceRes.info;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.lineWidth = 2.5;</p>
-<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = "#38bdf8";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.beginPath();</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.moveTo(upperTop[0], upperTop[1]);</p>
@@ -585,92 +1244,146 @@
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.lineTo(lowerTop[0], lowerTop[1]);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.stroke();</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const dots = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 鼻翼ライン（緑）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = "#4ade80";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineWidth = 1.8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.moveTo(alarL[0], alarL[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineTo(alarR[0], alarR[1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const [pt, color] of [</p>
 <p class="p1"><span class="Apple-converted-space">          </span>[upperTop, "#38bdf8"],</p>
 <p class="p1"><span class="Apple-converted-space">          </span>[upperBottom, "#4ade80"],</p>
-<p class="p1"><span class="Apple-converted-space">          </span>[lowerTop, "#fb923c"]</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p1"><span class="Apple-converted-space">        </span>for (const [pt, color] of dots) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[lowerTop, "#fb923c"],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[alarL, "#4ade80"],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>[alarR, "#4ade80"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]) {</p>
 <p class="p1"><span class="Apple-converted-space">          </span>ctx.fillStyle = color;</p>
 <p class="p1"><span class="Apple-converted-space">          </span>ctx.beginPath();</p>
-<p class="p1"><span class="Apple-converted-space">          </span>ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.arc(pt[0], pt[1], 3.5, 0, Math.PI * 2);</p>
 <p class="p1"><span class="Apple-converted-space">          </span>ctx.fill();</p>
 <p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 3. 左上ステータスオーバーレイ（動画にも焼き込まれます）</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const scale = Math.max(0.75, Math.min(1.15, w / 1280));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const pad = 16 * scale;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const panelW = 540 * scale;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const panelH = (liveStats ? 206 : 174) * scale;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(pad, pad, panelW, panelH, 10 * scale, "rgba(0, 0, 0, 0.72)");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.textBaseline = "top";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(21 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(`日時: ${nowStr}`, pad + 14 * scale, pad + 12 * scale);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 開閉バッジ</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let badgeColor = "rgba(100, 116, 139, 0.95)";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let stateLabel = `口の状態: ${analysis.state}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.state === "開口") {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>badgeColor = "rgba(220, 38, 38, 0.95)";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>stateLabel = `口の状態: 開口（開いている） [${analysis.ratioPercent.toFixed(1)}%]`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else if (analysis.state === "閉口") {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>badgeColor = "rgba(22, 163, 74, 0.95)";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>stateLabel = `口の状態: 閉口（閉じている） [${analysis.ratioPercent.toFixed(1)}%]`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 3. 肩・上胸部トラッキングガイド</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (shoulderOverlay) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { roiRect, leftPt, rightPt } = shoulderOverlay;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (leftPt &amp;&amp; rightPt) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.lineWidth = 2.5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.moveTo(leftPt[0], leftPt[1]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.lineTo(rightPt[0], rightPt[1]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>for (const pt of [leftPt, rightPt]) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = "#38bdf8";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.arc(pt[0], pt[1], 5, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (roiRect) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.setLineDash([6, 4]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.lineWidth = 1.8;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.strokeRect(roiRect.x, roiRect.y, roiRect.w, roiRect.h);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(</p>
-<p class="p1"><span class="Apple-converted-space">        </span>pad + 12 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>pad + 46 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>panelW - 24 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>44 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>8 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>badgeColor</p>
-<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 4. 左上情報パネル（日時・口開閉・複合呼吸判定・姿勢・累積統計）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scale = Math.max(0.72, Math.min(1.12, w / 1280));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pad = 16 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const panelW = 560 * scale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const panelH = (liveStats ? 266 : 234) * scale;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(pad, pad, panelW, panelH, 10 * scale, "rgba(0, 0, 0, 0.74)");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.textBaseline = "top";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 日時</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(20 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(stateLabel, pad + 24 * scale, pad + 56 * scale);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(`日時: ${nowStr}`, pad + 14 * scale, pad + 12 * scale);</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 閾値表示</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 口の開閉バッジ</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let lipBadgeColor = "rgba(100, 116, 139, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let lipText = `口の状態: ${faceRes.state}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceRes.state === "開口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipBadgeColor = "rgba(220, 38, 38, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipText = `口の状態: 開口（開いている） [${faceRes.ratioPercent.toFixed(1)}%]`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (faceRes.state === "閉口") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipBadgeColor = "rgba(22, 163, 74, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lipText = `口の状態: 閉口（閉じている） [${faceRes.ratioPercent.toFixed(1)}%]`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(pad + 12 * scale, pad + 44 * scale, panelW - 24 * scale, 40 * scale, 8 * scale, lipBadgeColor);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(19 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(lipText, pad + 22 * scale, pad + 53 * scale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 複合呼吸状態バッジ（新機能）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let breathColor = "rgba(71, 85, 105, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (breathRes.state === "鼻呼吸") breathColor = "rgba(22, 163, 74, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (breathRes.state === "口呼吸") breathColor = "rgba(220, 38, 38, 0.95)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (breathRes.state.includes("混合")) breathColor = "rgba(217, 119, 6, 0.95)";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bpmStr = breathRes.bpm &gt; 0 ? ` | ${breathRes.bpm.toFixed(0)}回/分` : "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const breathText =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breathRes.confidence === "準備中" || breathRes.confidence === "保留"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? `呼吸状態: ${breathRes.state}`</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: `呼吸状態: ${breathRes.state} [スコア:${breathRes.score.toFixed(0)}${bpmStr}]`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawRoundRect(pad + 12 * scale, pad + 92 * scale, panelW - 24 * scale, 42 * scale, 8 * scale, breathColor);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `bold ${Math.round(19 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(breathText, pad + 22 * scale, pad + 102 * scale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 閾値・評価窓</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#e2e8f0";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `${Math.round(16 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.font = `${Math.round(15 * scale)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(</p>
-<p class="p1"><span class="Apple-converted-space">        </span>`判定基準: 3D姿勢補正後 上唇厚みの ${thresholdPercent.toFixed(1)}% 以上で開口`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`判定基準: 上唇厚みの${thresholdPercent.toFixed(1)}%以上で開口 / 呼吸評価窓: ${getWindowSec()}秒（信頼度:${breathRes.confidence}）`,</p>
 <p class="p1"><span class="Apple-converted-space">        </span>pad + 14 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>pad + 102 * scale</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 144 * scale</p>
 <p class="p1"><span class="Apple-converted-space">      </span>);</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>// 姿勢角度表示</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (analysis.info) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const { pitchDeg, yawDeg, rollDeg } = analysis.info;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (faceRes.info) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { pitchDeg, yawDeg, rollDeg } = faceRes.info;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const maxTilt = Math.max(Math.abs(pitchDeg), Math.abs(yawDeg), Math.abs(rollDeg));</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const fmt = (v) =&gt; `${v &gt;= 0 ? "+" : ""}${Math.round(v)}°`;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const warn = maxTilt &gt;= MAX_RECOMMENDED_ANGLE_DEG ? " ※傾き大" : "";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = warn ? "#facc15" : "#86efac";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText(</p>
-<p class="p1"><span class="Apple-converted-space">          </span>`姿勢補正ON (上下${fmt(pitchDeg)} 左右${fmt(yawDeg)} 傾${fmt(rollDeg)})${warn}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`3D姿勢補正ON (上下${fmt(pitchDeg)} 左右${fmt(yawDeg)} 傾${fmt(rollDeg)})${warn}`,</p>
 <p class="p1"><span class="Apple-converted-space">          </span>pad + 14 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>pad + 130 * scale</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 170 * scale</p>
 <p class="p1"><span class="Apple-converted-space">        </span>);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#94a3b8";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText("姿勢補正ON (顔検出待機中)", pad + 14 * scale, pad + 130 * scale);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText("3D姿勢補正ON (顔検出待機中)", pad + 14 * scale, pad + 170 * scale);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 録画中の累積開口時間・開口率</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// パーツ別スコア要約</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = "#cbd5e1";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillText(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`窓内開口:${breathRes.lipOpenWinPct.toFixed(0)}% / 口唇同期:${(breathRes.lipRespSync * 100).toFixed(0)}% / 鼻翼同期:${(breathRes.noseRespSync * 100).toFixed(0)}% / 肩振幅:${breathRes.shoulderAmp.toFixed(1)}`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 14 * scale,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pad + 196 * scale</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 録画中の累積開口時間</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (liveStats) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#7dd3fc";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText(</p>
 <p class="p1"><span class="Apple-converted-space">          </span>`累積開口時間: ${liveStats.openSec.toFixed(1)}秒 / ${liveStats.totalSec.toFixed(1)}秒（開口率 ${liveStats.openRate.toFixed(1)}%）`,</p>
 <p class="p1"><span class="Apple-converted-space">          </span>pad + 14 * scale,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>pad + 160 * scale</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pad + 226 * scale</p>
 <p class="p1"><span class="Apple-converted-space">        </span>);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 4. 録画中インジケーター（右上）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 5. 録画中インジケーター（右上）</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (isRecording) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const recW = 210 * scale;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const recH = 44 * scale;</p>
@@ -685,26 +1398,29 @@
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 状態ごとの時間積算</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function accumulateDuration(nowPerf, currentState) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 時間積算（口開閉＋呼吸状態）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function accumulateDuration(nowPerf, currentMouthState, currentBreathState) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const dt = Math.max(0, (nowPerf - lastFramePerf) / 1000.0);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>lastFramePerf = nowPerf;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState === "開口") {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>openDurationSec += dt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else if (lastMouthState === "閉口") {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>closedDurationSec += dt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>undetectedDurationSec += dt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState === "開口") openDurationSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (lastMouthState === "閉口") closedDurationSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else undetectedDurationSec += dt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState !== "開口" &amp;&amp; currentState === "開口") {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastMouthState !== "開口" &amp;&amp; currentMouthState === "開口") {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>openEventCount += 1;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>lastMouthState = currentState;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastMouthState = currentMouthState;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastBreathStateForRec === "鼻呼吸") nasalBreathSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (lastBreathStateForRec === "口呼吸") mouthBreathSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (lastBreathStateForRec.includes("混合")) mixedBreathSec += dt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else otherBreathSec += dt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastBreathStateForRec = currentBreathState;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ファイル保存（指定フォルダ直接書き込み or 標準ダウンロード）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ファイル保存</p>
 <p class="p1"><span class="Apple-converted-space">    </span>async function saveBlob(blob, filename) {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (selectedDirHandle) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const fileHandle = await selectedDirHandle.getFileHandle(filename, { create: true });</p>
@@ -741,15 +1457,12 @@
 <p class="p1"><span class="Apple-converted-space">      </span>try {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder = new MediaRecorder(stream, options);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>console.warn("指定コーデックで初期化失敗、デフォルトへ切替:", err);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>mediaRecorder = new MediaRecorder(stream);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>recordedChunks = [];</p>
 <p class="p1"><span class="Apple-converted-space">      </span>mediaRecorder.ondataavailable = (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (e.data &amp;&amp; e.data.size &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>recordedChunks.push(e.data);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (e.data &amp;&amp; e.data.size &gt; 0) recordedChunks.push(e.data);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>};</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
@@ -758,15 +1471,36 @@
 <p class="p1"><span class="Apple-converted-space">      </span>recordStartPerf = performance.now();</p>
 <p class="p1"><span class="Apple-converted-space">      </span>lastFramePerf = recordStartPerf;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>lastMouthState = "顔未検出";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastBreathStateForRec = latestBreathResult.state;</p>
+<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>openDurationSec = 0;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>closedDurationSec = 0;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>undetectedDurationSec = 0;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>openEventCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nasalBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mouthBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mixedBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>otherBreathSec = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bpmSamples = [];</p>
 <p class="p1"><span class="Apple-converted-space">      </span>nextCsvElapsed = 0;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>csvRows = [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>["日時", "口の状態", "開口比率(%)", "判定閾値(%)", "経過秒数(秒)", "累積開口時間(秒)", "累積開口率(%)"]</p>
-<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows = [[</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"日時",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"口の状態",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"開口比率(%)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"判定閾値(%)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"呼吸状態",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"口呼吸スコア(点)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"判定信頼度",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"推定呼吸数(回/分)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"窓内開口率(%)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"口唇呼吸同期(%)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"鼻翼呼吸同期(%)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"肩呼吸振幅",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"経過秒数(秒)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"累積開口時間(秒)",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"累積開口率(%)"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]];</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>mediaRecorder.start(1000);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>isRecording = true;</p>
@@ -775,8 +1509,8 @@
 <p class="p1"><span class="Apple-converted-space">      </span>stopBtn.disabled = false;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>cameraSelect.disabled = true;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>pickFolderBtn.disabled = true;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>statusText.textContent = `録画中: mouth_record_${currentFileStamp}.${activeCodec.ext}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>summaryCard.innerHTML = "&lt;strong&gt;録画中...&lt;/strong&gt; 録画を停止すると総開口時間・開口率を集計して動画・CSVを同時保存します。";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusText.textContent = `録画中: mouth_breath_record_${currentFileStamp}.${activeCodec.ext}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>summaryCard.innerHTML = "&lt;strong&gt;録画中...&lt;/strong&gt; 停止すると開口統計と鼻呼吸／口呼吸の集計結果を動画・CSVへ同時保存します。";</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>// 録画停止＆同時保存</p>
@@ -784,7 +1518,7 @@
 <p class="p1"><span class="Apple-converted-space">      </span>if (!isRecording || !mediaRecorder) return;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const stopPerf = performance.now();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>accumulateDuration(stopPerf, lastMouthState);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>accumulateDuration(stopPerf, lastMouthState, lastBreathStateForRec);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>isRecording = false;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const recordEndDateStr = formatDateTime(new Date());</p>
@@ -804,12 +1538,22 @@
 <p class="p1"><span class="Apple-converted-space">      </span>const openRateTotal = totalRecSec &gt; 0 ? (openDurationSec / totalRecSec) * 100.0 : 0.0;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const openRateValid = validFaceSec &gt; 0 ? (openDurationSec / validFaceSec) * 100.0 : 0.0;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// CSV末尾に集計サマリーを追加</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const validBreathSec = nasalBreathSec + mouthBreathSec + mixedBreathSec;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nasalRate = validBreathSec &gt; 0 ? (nasalBreathSec / validBreathSec) * 100.0 : 0.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mouthRate = validBreathSec &gt; 0 ? (mouthBreathSec / validBreathSec) * 100.0 : 0.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mixedRate = validBreathSec &gt; 0 ? (mixedBreathSec / validBreathSec) * 100.0 : 0.0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const avgBpm =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bpmSamples.length &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? bpmSamples.reduce((a, b) =&gt; a + b, 0) / bpmSamples.length</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// CSV末尾に集計サマリー追記</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push([]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["=== 録画集計サマリー ==="]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["集計項目", "値", "単位"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["録画開始日時", recordStartDateStr, ""]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["録画終了日時", recordEndDateStr, ""]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["呼吸判定評価ウィンドウ", getWindowSec(), "秒"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総録画時間", totalRecSec.toFixed(2), "秒"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総開口時間", openDurationSec.toFixed(2), "秒"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["総閉口時間", closedDurationSec.toFixed(2), "秒"]);</p>
@@ -817,12 +1561,20 @@
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口率（総録画時間比）", openRateTotal.toFixed(1), "%"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口率（顔検出時間比）", openRateValid.toFixed(1), "%"]);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["開口回数", openEventCount, "回"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["鼻呼吸時間", nasalBreathSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["口呼吸時間", mouthBreathSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["混合・口呼吸疑い時間", mixedBreathSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["呼吸判定準備・保留時間", otherBreathSec.toFixed(2), "秒"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["鼻呼吸率（有効判定時間比）", nasalRate.toFixed(1), "%"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["口呼吸率（有効判定時間比）", mouthRate.toFixed(1), "%"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["混合・疑い率（有効判定時間比）", mixedRate.toFixed(1), "%"]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>csvRows.push(["平均推定呼吸数", avgBpm &gt; 0 ? avgBpm.toFixed(1) : "N/A", "回/分"]);</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>const csvText = "\uFEFF" + csvRows.map((row) =&gt; row.map(csvEscape).join(",")).join("\r\n");</p>
 <p class="p1"><span class="Apple-converted-space">      </span>const csvBlob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const videoFilename = `mouth_record_${currentFileStamp}.${activeCodec.ext}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const csvFilename = `mouth_record_${currentFileStamp}.csv`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const videoFilename = `mouth_breath_record_${currentFileStamp}.${activeCodec.ext}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const csvFilename = `mouth_breath_record_${currentFileStamp}.csv`;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">      </span>try {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const savedVideo = await saveBlob(videoBlob, videoFilename);</p>
@@ -831,17 +1583,16 @@
 <p class="p1"><span class="Apple-converted-space">        </span>summaryCard.innerHTML = `</p>
 <p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;保存・集計完了&lt;/strong&gt;（動画: &lt;code&gt;${savedVideo}&lt;/code&gt; / CSV: &lt;code&gt;${savedCsv}&lt;/code&gt;）</p>
 <p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="summary-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総録画時間&lt;/div&gt;&lt;div class="v"&gt;${totalRecSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総開口時間&lt;/div&gt;&lt;div class="v"&gt;${openDurationSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総閉口時間&lt;/div&gt;&lt;div class="v"&gt;${closedDurationSec.toFixed(2)} 秒&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口率（全体比）&lt;/div&gt;&lt;div class="v"&gt;${openRateTotal.toFixed(1)} %&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口率（顔検出中比）&lt;/div&gt;&lt;div class="v"&gt;${openRateValid.toFixed(1)} %&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;開口回数&lt;/div&gt;&lt;div class="v"&gt;${openEventCount} 回&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総録画時間&lt;/div&gt;&lt;div class="v"&gt;${totalRecSec.toFixed(1)} 秒&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;総開口時間 / 開口率&lt;/div&gt;&lt;div class="v"&gt;${openDurationSec.toFixed(1)}秒 (${openRateTotal.toFixed(1)}%)&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;鼻呼吸率（有効時間比）&lt;/div&gt;&lt;div class="v"&gt;${nasalRate.toFixed(1)} % (${nasalBreathSec.toFixed(1)}秒)&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;口呼吸率（有効時間比）&lt;/div&gt;&lt;div class="v"&gt;${mouthRate.toFixed(1)} % (${mouthBreathSec.toFixed(1)}秒)&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;混合・口呼吸疑い&lt;/div&gt;&lt;div class="v"&gt;${mixedRate.toFixed(1)} % (${mixedBreathSec.toFixed(1)}秒)&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="summary-item"&gt;&lt;div class="k"&gt;平均推定呼吸数&lt;/div&gt;&lt;div class="v"&gt;${avgBpm &gt; 0 ? avgBpm.toFixed(1) + " 回/分" : "N/A"}&lt;/div&gt;&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>`;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "保存完了（待機中）";</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "ファイル保存中にエラーが発生しました";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>alert("ファイル保存に失敗しました: " + err.message);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
@@ -849,56 +1600,168 @@
 <p class="p1"><span class="Apple-converted-space">      </span>recTimer.textContent = "録画時間: 00:00";</p>
 <p class="p1"><span class="Apple-converted-space">      </span>startBtn.disabled = false;</p>
 <p class="p1"><span class="Apple-converted-space">      </span>cameraSelect.disabled = false;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if ("showDirectoryPicker" in window) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>pickFolderBtn.disabled = false;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if ("showDirectoryPicker" in window) pickFolderBtn.disabled = false;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>startBtn.addEventListener("click", startRecording);</p>
 <p class="p1"><span class="Apple-converted-space">    </span>stopBtn.addEventListener("click", stopRecording);</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// メイン描画・解析ループ</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let latestAnalysis = { state: "顔未検出", ratioPercent: 0, info: null };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// メインループ</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let latestFaceRes = { state: "顔未検出", ratioPercent: 0, info: null };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let latestShoulderOverlay = null;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">    </span>function loop() {</p>
 <p class="p1"><span class="Apple-converted-space">      </span>if (video.readyState &gt;= 2 &amp;&amp; faceLandmarker) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const nowPerf = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nowSec = nowPerf / 1000.0;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>const thresholdPercent = getCurrentThreshold();</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>if (video.currentTime !== lastVideoTime) {</p>
 <p class="p1"><span class="Apple-converted-space">          </span>lastVideoTime = video.currentTime;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const detectTs = Math.max(nowPerf, lastDetectTs + 1);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>lastDetectTs = detectTs;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const result = faceLandmarker.detectForVideo(video, detectTs);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const landmarks =</p>
-<p class="p1"><span class="Apple-converted-space">            </span>result.faceLandmarks &amp;&amp; result.faceLandmarks.length &gt; 0</p>
-<p class="p1"><span class="Apple-converted-space">              </span>? result.faceLandmarks[0]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 1. 顔ランドマーク検出（毎フレーム）</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const faceTs = Math.max(nowPerf, lastFaceTs + 1);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lastFaceTs = faceTs;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const faceResult = faceLandmarker.detectForVideo(video, faceTs);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const faceLms =</p>
+<p class="p1"><span class="Apple-converted-space">            </span>faceResult.faceLandmarks &amp;&amp; faceResult.faceLandmarks.length &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">              </span>? faceResult.faceLandmarks[0]</p>
 <p class="p1"><span class="Apple-converted-space">              </span>: null;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>latestAnalysis = analyzeMouth(</p>
-<p class="p1"><span class="Apple-converted-space">            </span>landmarks,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>canvas.width,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>canvas.height,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>thresholdPercent</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestFaceRes = analyzeFaceParts(faceLms, canvas.width, canvas.height, thresholdPercent);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 2. 姿勢（肩）ランドマーク検出（負荷軽減のため約10Hzで更新）</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (poseLandmarker &amp;&amp; nowPerf - lastPoseRunPerf &gt;= 95) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastPoseRunPerf = nowPerf;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const poseTs = Math.max(nowPerf, lastPoseTs + 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastPoseTs = poseTs;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const poseResult = poseLandmarker.detectForVideo(video, poseTs);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (poseResult.landmarks &amp;&amp; poseResult.landmarks.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pl = poseResult.landmarks[0];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lSh = pl[11];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rSh = pl[12];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>lSh &amp;&amp; rSh &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>(lSh.visibility === undefined || lSh.visibility &gt; 0.35) &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>(rSh.visibility === undefined || rSh.visibility &gt; 0.35)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>) {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>latestShoulderPose = { lSh, rSh };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>latestShoulderPose = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>latestShoulderPose = null;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestShoulderPose = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 3. 肩・上胸部ROI決定と微細モーション（オプティカルフロー・鼻孔輝度）抽出</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const w = canvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const h = canvas.height;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const isMirrored = mirrorCheck.checked;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let chestRoiNorm = latestFaceRes.fallbackChestRoi || null;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let shoulderYNorm = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let shoulderValid = false;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestShoulderOverlay = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (latestShoulderPose) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { lSh, rSh } = latestShoulderPose;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const minX = Math.max(0.02, Math.min(lSh.x, rSh.x));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const maxX = Math.min(0.98, Math.max(lSh.x, rSh.x));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const avgY = (lSh.y + rSh.y) * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>chestRoiNorm = {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>x: minX,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>y: Math.max(0.05, avgY - 0.04),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>w: Math.max(0.12, maxX - minX),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>h: Math.min(0.22, Math.max(0.08, 0.98 - avgY))</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scaleRef = latestFaceRes.interOcularNorm || 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shoulderYNorm = -avgY / scaleRef; // 上昇を正に</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shoulderValid = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toDrawPt = (lm) =&gt; [(isMirrored ? 1 - lm.x : lm.x) * w, lm.y * h];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const roiX = isMirrored ? (1 - (chestRoiNorm.x + chestRoiNorm.w)) * w : chestRoiNorm.x * w;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>latestShoulderOverlay = {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>leftPt: toDrawPt(lSh),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>rightPt: toDrawPt(rSh),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>roiRect: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: roiX,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: chestRoiNorm.y * h,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>w: chestRoiNorm.w * w,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>h: chestRoiNorm.h * h</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (chestRoiNorm) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const roiX = isMirrored ? (1 - (chestRoiNorm.x + chestRoiNorm.w)) * w : chestRoiNorm.x * w;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>latestShoulderOverlay = {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>leftPt: null,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>rightPt: null,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>roiRect: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: roiX,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: chestRoiNorm.y * h,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>w: chestRoiNorm.w * w,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>h: chestRoiNorm.h * h</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const { chestFlowVal, nostrilLuma } = extractRoiMotion(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>chestRoiNorm,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>latestFaceRes.nostrilRoiNorm || null</p>
 <p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 時系列バッファへ追加</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const faceValid = latestFaceRes.state === "開口" || latestFaceRes.state === "閉口";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>partHistory.push({</p>
+<p class="p1"><span class="Apple-converted-space">            </span>t: nowSec,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>faceValid,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lipOpen: latestFaceRes.state === "開口",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lipRatio: faceValid ? latestFaceRes.ratioPercent : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lipGapNorm: faceValid ? latestFaceRes.lipGapNorm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alarWidthNorm: faceValid ? latestFaceRes.alarWidthNorm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>jawNorm: faceValid ? latestFaceRes.jawNorm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pitchDeg: faceValid ? latestFaceRes.pitchDeg : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>nostrilLuma,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shoulderValid,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shoulderYNorm: shoulderValid ? shoulderYNorm : 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>chestFlow: chestFlowVal</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 4. 呼吸状態のウィンドウ複合評価（0.5秒ごとに更新）</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (nowPerf - lastBreathEvalPerf &gt;= 500) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastBreathEvalPerf = nowPerf;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>latestBreathResult = evaluateBreathingWindow(nowSec);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateBreathDashboard(latestBreathResult);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
 <p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>const nowStr = formatDateTime(new Date());</p>
 <p class="p1"><span class="Apple-converted-space">        </span>let liveStats = null;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>if (isRecording) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>accumulateDuration(nowPerf, latestAnalysis.state);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>accumulateDuration(nowPerf, latestFaceRes.state, latestBreathResult.state);</p>
 <p class="p1"><span class="Apple-converted-space">          </span>const totalSec = Math.max(0, (nowPerf - recordStartPerf) / 1000.0);</p>
 <p class="p1"><span class="Apple-converted-space">          </span>const openRate = totalSec &gt; 0 ? (openDurationSec / totalSec) * 100.0 : 0.0;</p>
 <p class="p1"><span class="Apple-converted-space">          </span>liveStats = { totalSec, openSec: openDurationSec, openRate };</p>
 <p class="p1"><span class="Apple-converted-space">          </span>recTimer.textContent = `録画時間: ${formatMmSs(totalSec)}`;</p>
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">          </span>if (totalSec &gt;= nextCsvElapsed) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (latestBreathResult.bpm &gt; 0) bpmSamples.push(latestBreathResult.bpm);</p>
 <p class="p1"><span class="Apple-converted-space">            </span>csvRows.push([</p>
 <p class="p1"><span class="Apple-converted-space">              </span>nowStr,</p>
-<p class="p1"><span class="Apple-converted-space">              </span>latestAnalysis.state,</p>
-<p class="p1"><span class="Apple-converted-space">              </span>latestAnalysis.ratioPercent.toFixed(1),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestFaceRes.state,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestFaceRes.ratioPercent.toFixed(1),</p>
 <p class="p1"><span class="Apple-converted-space">              </span>thresholdPercent.toFixed(1),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.state,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.score.toFixed(0),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.confidence,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.bpm &gt; 0 ? latestBreathResult.bpm.toFixed(1) : "",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.lipOpenWinPct.toFixed(1),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>(latestBreathResult.lipRespSync * 100).toFixed(0),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>(latestBreathResult.noseRespSync * 100).toFixed(0),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>latestBreathResult.shoulderAmp.toFixed(2),</p>
 <p class="p1"><span class="Apple-converted-space">              </span>Math.round(nextCsvElapsed),</p>
 <p class="p1"><span class="Apple-converted-space">              </span>openDurationSec.toFixed(2),</p>
 <p class="p1"><span class="Apple-converted-space">              </span>openRate.toFixed(1)</p>
@@ -907,7 +1770,14 @@
 <p class="p1"><span class="Apple-converted-space">          </span>}</p>
 <p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>renderOverlay(nowStr, latestAnalysis, thresholdPercent, liveStats);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderOverlay(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nowStr,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestFaceRes,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestBreathResult,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>latestShoulderOverlay,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>thresholdPercent,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>liveStats</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">      </span>requestAnimationFrame(loop);</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
@@ -928,7 +1798,7 @@
 <p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>try {</p>
 <p class="p1"><span class="Apple-converted-space">          </span>faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: "GPU" },</p>
 <p class="p1"><span class="Apple-converted-space">            </span>runningMode: "VIDEO",</p>
 <p class="p1"><span class="Apple-converted-space">            </span>numFaces: 1,</p>
 <p class="p1"><span class="Apple-converted-space">            </span>minFaceDetectionConfidence: 0.5,</p>
@@ -936,30 +1806,51 @@
 <p class="p1"><span class="Apple-converted-space">            </span>minTrackingConfidence: 0.5</p>
 <p class="p1"><span class="Apple-converted-space">          </span>});</p>
 <p class="p1"><span class="Apple-converted-space">        </span>} catch (gpuErr) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>console.warn("GPUデリゲート失敗、CPUモードで再初期化します:", gpuErr);</p>
 <p class="p1"><span class="Apple-converted-space">          </span>faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: MODEL_URL, delegate: "CPU" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: "CPU" },</p>
 <p class="p1"><span class="Apple-converted-space">            </span>runningMode: "VIDEO",</p>
 <p class="p1"><span class="Apple-converted-space">            </span>numFaces: 1</p>
 <p class="p1"><span class="Apple-converted-space">          </span>});</p>
 <p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "MediaPipe 姿勢（肩）モデルを読み込んでいます...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>poseLandmarker = await PoseLandmarker.createFromOptions(filesetResolver, {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>baseOptions: { modelAssetPath: POSE_MODEL_URL, delegate: "GPU" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>runningMode: "VIDEO",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numPoses: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minPoseDetectionConfidence: 0.4,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minPosePresenceConfidence: 0.4,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minTrackingConfidence: 0.4</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>poseBadge.textContent = "肩・上胸部認識: Pose＋光流 ON";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (poseGpuErr) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>poseLandmarker = await PoseLandmarker.createFromOptions(filesetResolver, {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>baseOptions: { modelAssetPath: POSE_MODEL_URL, delegate: "CPU" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>runningMode: "VIDEO",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>numPoses: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>poseBadge.textContent = "肩・上胸部認識: Pose(CPU)＋光流 ON";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} catch (poseErr) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>poseLandmarker = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>poseBadge.textContent = "肩・上胸部認識: 顔基準ROI光流モード";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "カメラへのアクセスを許可してください...";</p>
 <p class="p1"><span class="Apple-converted-space">        </span>await startCamera();</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "準備完了（待機中）";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (activeCodec) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>startBtn.disabled = false;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "準備完了（肩が映る正面位置で待機中）";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeCodec) startBtn.disabled = false;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>requestAnimationFrame(loop);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
 <p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
 <p class="p1"><span class="Apple-converted-space">        </span>statusText.textContent = "初期化エラー: " + err.message;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>alert(</p>
-<p class="p1"><span class="Apple-converted-space">          </span>"初期化に失敗しました。\n\n" +</p>
-<p class="p1"><span class="Apple-converted-space">          </span>"・https:// または http://localhost 経由で開いているか\n" +</p>
-<p class="p1"><span class="Apple-converted-space">          </span>"・ブラウザのカメラアクセス許可がオンになっているか\n" +</p>
-<p class="p1"><span class="Apple-converted-space">          </span>"をご確認ください。\n\n詳細: " + err.message</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"初期化に失敗しました。\n" +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"https:// または http://localhost 経由で開き、カメラ許可がオンか確認してください。\n\n" +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"詳細: " + err.message</p>
 <p class="p1"><span class="Apple-converted-space">        </span>);</p>
 <p class="p1"><span class="Apple-converted-space">      </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
